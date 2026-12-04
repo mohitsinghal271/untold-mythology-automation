@@ -253,6 +253,8 @@ MAHABHARAT_STORIES = {
 
 def get_story(key: str = "karna_secret") -> dict:
     key = key.lower()
+    if key in MAHABHARAT_STORIES:
+        return MAHABHARAT_STORIES[key]
     for k, v in MAHABHARAT_STORIES.items():
         if k in key or key in k:
             return v
@@ -260,29 +262,37 @@ def get_story(key: str = "karna_secret") -> dict:
     # Fallback to dynamic content catalog from content_engine
     try:
         from content_engine import STORY_CATALOG
+
+        def _format_catalog_item(item: dict) -> dict:
+            if item.get("is_series") and "parts" in item:
+                part_num = 2 if "part_02" in key or "part_2" in key else 1
+                p = item["parts"][part_num - 1]
+                return {
+                    "topic": item["title"],
+                    "series_title": "MYTHOLOGY SERIAL",
+                    "top_hook": p["top_hook"],
+                    "top_hook_hindi": p["top_hook_hindi"],
+                    "beats": p["beats"],
+                    "caption": f"⚡ {p['top_hook_hindi']}\n\nFollow @untold_mythology_legends for daily authentic Hindu legends!\n\n#sanatandharma #reelsindia"
+                }
+            return {
+                "topic": item["title"],
+                "series_title": "UNTOLD MYTHOLOGY",
+                "top_hook": item["top_hook"],
+                "top_hook_hindi": item["top_hook_hindi"],
+                "beats": item["beats"],
+                "caption": f"🔱 {item['top_hook_hindi']}\n\nFollow @untold_mythology_legends!\n\n#sanatan #mythology #reels"
+            }
+
+        clean_key = key.removeprefix("reel_")
         for item in STORY_CATALOG:
-            if item["id"] in key or key in item["id"]:
-                if item.get("is_series") and "parts" in item:
-                    # Return the requested part or part 1
-                    part_num = 2 if "part_02" in key or "part_2" in key else 1
-                    p = item["parts"][part_num - 1]
-                    return {
-                        "topic": item["title"],
-                        "series_title": "MYTHOLOGY SERIAL",
-                        "top_hook": p["top_hook"],
-                        "top_hook_hindi": p["top_hook_hindi"],
-                        "beats": p["beats"],
-                        "caption": f"⚡ {p['top_hook_hindi']}\n\nFollow @untold_mythology_legends for daily authentic Hindu legends!\n\n#sanatandharma #reelsindia"
-                    }
-                else:
-                    return {
-                        "topic": item["title"],
-                        "series_title": "UNTOLD MYTHOLOGY",
-                        "top_hook": item["top_hook"],
-                        "top_hook_hindi": item["top_hook_hindi"],
-                        "beats": item["beats"],
-                        "caption": f"🔱 {item['top_hook_hindi']}\n\nFollow @untold_mythology_legends!\n\n#sanatan #mythology #reels"
-                    }
+            if item["id"] == clean_key or key.startswith(item["id"] + "_part_"):
+                return _format_catalog_item(item)
+
+        for item in STORY_CATALOG:
+            item_base = item["id"].split("_")[0]
+            if item["id"] in key or key in item["id"] or item_base in key or key in item_base:
+                return _format_catalog_item(item)
     except Exception as e:
         print("[!] Content engine catalog lookup note:", e)
 

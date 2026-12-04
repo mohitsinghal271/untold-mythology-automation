@@ -152,6 +152,41 @@ def draw_sacred_gita_shrine(draw, cx=WIDTH//2, ground_y=1600):
     # Radiating golden wisdom aura
     draw.ellipse([(cx - 240, ground_y - 560), (cx + 240, ground_y - 300)], outline=GOLD_AURA, width=4)
 
+def draw_hanuman_silhouette(draw, cx=WIDTH//2, ground_y=1600):
+    # Flying / Mighty Lord Hanuman with Gada (Mace) and sacred tail
+    # Torso & broad heroic chest
+    draw.polygon([(cx - 85, ground_y - 560), (cx + 85, ground_y - 560),
+                  (cx + 60, ground_y - 320), (cx - 60, ground_y - 320)], fill=SILHOUETTE)
+    # Golden Kavach highlight
+    draw.ellipse([(cx - 35, ground_y - 530), (cx + 35, ground_y - 450)], fill=GOLD)
+    # Head & Mukut
+    draw.ellipse([(cx - 50, ground_y - 660), (cx + 50, ground_y - 560)], fill=SILHOUETTE)
+    draw.polygon([(cx - 40, ground_y - 650), (cx, ground_y - 740), (cx + 40, ground_y - 650)], fill=GOLD)
+    # Legs (flying stance)
+    draw.polygon([(cx - 60, ground_y - 320), (cx - 10, ground_y - 320),
+                  (cx - 30, ground_y - 120), (cx - 90, ground_y - 140)], fill=SILHOUETTE)
+    draw.polygon([(cx + 10, ground_y - 320), (cx + 60, ground_y - 320),
+                  (cx + 90, ground_y - 140), (cx + 30, ground_y - 120)], fill=SILHOUETTE)
+    # Mighty Gada (Mace) in hand
+    gx = cx + 180
+    draw.line([(cx + 70, ground_y - 520), (gx, ground_y - 720)], fill=GOLD, width=10)
+    draw.ellipse([(gx - 45, ground_y - 780), (gx + 45, ground_y - 690)], fill=GOLD)
+    draw.polygon([(gx, ground_y - 820), (gx - 20, ground_y - 780), (gx + 20, ground_y - 780)], fill=GOLD_BRIGHT)
+    # Grand curved heroic tail reaching skyward
+    draw.arc([(cx - 240, ground_y - 820), (cx + 60, ground_y - 350)], start=120, end=350, fill=GOLD, width=8)
+
+def draw_anime_speed_lines(draw, cx=WIDTH//2, cy=600, count=24, inner_r=300, outer_r=1100, color=(255, 230, 140)):
+    # Anime manga radial action speed lines
+    for i in range(count):
+        ang = (360.0 / count) * i
+        rad1 = math.radians(ang - 1.5)
+        rad2 = math.radians(ang + 1.5)
+        rad_tip = math.radians(ang)
+        p1 = (cx + int(inner_r * math.cos(rad_tip)), cy + int(inner_r * math.sin(rad_tip)))
+        p2 = (cx + int(outer_r * math.cos(rad1)), cy + int(outer_r * math.sin(rad1)))
+        p3 = (cx + int(outer_r * math.cos(rad2)), cy + int(outer_r * math.sin(rad2)))
+        draw.polygon([p1, p2, p3], fill=color)
+
 def synthesize_dynamic_scene(scene_key: str, out_path: str):
     """
     Intelligently analyzes the scene key and generates a tailored, high-production
@@ -175,6 +210,8 @@ def synthesize_dynamic_scene(scene_key: str, out_path: str):
     draw = ImageDraw.Draw(img)
 
     # Atmospherics
+    if any(w in key for w in ["battle", "speed", "power", "climax", "hanuman", "veer"]):
+        draw_anime_speed_lines(draw, cx=WIDTH//2, cy=600, count=28, inner_r=320, outer_r=1200, color=(255, 230, 150))
     add_god_rays(draw, center=(WIDTH//2, 500), count=11, length=750)
     add_floating_dust(draw, count=45, seed=abs(hash(scene_key)) % 1000)
 
@@ -184,7 +221,9 @@ def synthesize_dynamic_scene(scene_key: str, out_path: str):
 
     # Determine Silhouette Subject
     cx = WIDTH // 2
-    if any(w in key for w in ["shiva", "neelkanth", "kailash", "trishul"]):
+    if any(w in key for w in ["hanuman", "veer", "bajrang", "mahaveer", "sankat"]):
+        draw_hanuman_silhouette(draw, cx=cx, ground_y=ground_y)
+    elif any(w in key for w in ["shiva", "neelkanth", "kailash", "trishul"]):
         draw_shiva_silhouette(draw, cx=cx, ground_y=ground_y)
     elif any(w in key for w in ["gita", "pustak", "shloka", "upadesh"]):
         draw_sacred_gita_shrine(draw, cx=cx, ground_y=ground_y)

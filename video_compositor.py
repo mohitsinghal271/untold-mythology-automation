@@ -112,17 +112,18 @@ def build_mixed_soundtrack(narration_path: str, assets_dir: str, total_duration:
     drone = sfx_lib["drone"]
     mixed_audio = os.path.join(assets_dir, "soundtrack_master.mp3")
 
-    # Complex audio filter to balance voice, ambient drone, and sfx
-    # [0:a] Narration (full volume 1.1)
-    # [1:a] Drone (volume 0.18)
-    # [2:a] Conch blast (volume 0.35, delayed 0.1s)
-    # [3:a] Divine boom (volume 0.45, delayed 6.5s)
+    # Complex audio filter with proper dialogue priority:
+    # Narration is the hero track (unattenuated, prominent)
+    # Drone is dropped to subtle background ambience (0.02, was 0.18 which muffled speech)
+    # Conch and divine boom are balanced accents (0.12 and 0.15, not blasting over words)
+    # Crucial: normalize=0 prevents amix from dropping the voice volume by 75%!
     filter_complex = (
-        "[0:a]volume=1.15[vo];"
-        "[1:a]volume=0.18,atrim=0:{dur}[drone];"
-        "[2:a]volume=0.35,adelay=100|100[conch];"
-        "[3:a]volume=0.45,adelay=6500|6500[boom];"
-        "[vo][drone][conch][boom]amix=inputs=4:duration=first:dropout_transition=2[aout]"
+        "[0:a]volume=1.25[vo];"
+        "[1:a]volume=0.02,atrim=0:{dur}[drone];"
+        "[2:a]volume=0.12,adelay=100|100[conch];"
+        "[3:a]volume=0.15,adelay=6500|6500[boom];"
+        "[vo][drone][conch][boom]amix=inputs=4:normalize=0:duration=first:dropout_transition=2,"
+        "loudnorm=I=-15.0:TP=-1.5:LRA=9[aout]"
     ).format(dur=int(total_duration) + 1)
 
     cmd = [

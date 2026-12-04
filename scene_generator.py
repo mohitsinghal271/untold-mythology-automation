@@ -706,9 +706,13 @@ SCENE_RENDERERS = {
     "eklavya_eternal_legend": render_eklavya_eternal_legend,
 }
 
-def get_scene_image(scene_name: str, assets_dir: str) -> str:
+def get_scene_image(scene_info, assets_dir: str) -> str:
     """Returns local path to scene image, rendering if missing."""
     os.makedirs(assets_dir, exist_ok=True)
+    if isinstance(scene_info, dict):
+        scene_name = f"{scene_info.get('character', 'scene')}_{scene_info.get('action', 'act')}_{scene_info.get('mood', 'mood')}"
+    else:
+        scene_name = str(scene_info)
     out_file = os.path.join(assets_dir, f"{scene_name}.jpg")
     if os.path.exists(out_file) and os.path.getsize(out_file) > 1000:
         return out_file

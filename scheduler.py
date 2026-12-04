@@ -54,9 +54,14 @@ def publish_single_reel_with_retry(reel: Dict[str, Any], max_retries: int = 3) -
     Attempts to publish a staged reel to Instagram with exponential backoff.
     """
     slug = reel["slug"]
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     video_path = reel["video_path"]
+    if not os.path.isabs(video_path):
+        video_path = os.path.join(base_dir, video_path)
     caption = reel["caption"]
-    cover_path = reel["cover_path"]
+    cover_path = reel.get("cover_path")
+    if cover_path and not os.path.isabs(cover_path):
+        cover_path = os.path.join(base_dir, cover_path)
 
     if not (os.path.exists(video_path) and os.path.getsize(video_path) > 1000):
         print(f"[!] Reel {slug} video file missing or empty: {video_path}")
@@ -89,18 +94,7 @@ def publish_single_reel_with_retry(reel: Dict[str, Any], max_retries: int = 3) -
             cl = Client()
             cl.delay_range = [2, 5]
 
-            user_id = session_id.split(":")[0]
-            cl.settings["cookies"] = {"sessionid": session_id, "ds_user_id": user_id}
-            cl.init()
-            cl.authorization_data = {
-                "ds_user_id": user_id,
-                "sessionid": session_id,
-                "should_use_header_over_cookies": True
-            }
-            cl.private.cookies.set("ds_user_id", user_id)
-            cl.private.cookies.set("sessionid", session_id)
-            cl.private.headers.update(cl.base_headers)
-            cl.private.headers.update({"Authorization": cl.authorization})
+            cl.login_by_sessionid(session_id)
 
             media = cl.clip_upload(
                 video_path,
