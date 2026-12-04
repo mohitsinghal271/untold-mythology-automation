@@ -4,7 +4,8 @@
     "abhimanyu_chakravyuh",
     "krishna_vow",
     "ashwatthama_curse",
-    "eklavya_thumb"
+    "eklavya_thumb",
+    "barbareek_sacrifice_part_01"
   ],
   "history": [
     {
@@ -46,8 +47,16 @@
       "cover": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/eklavya_thumb/cover.jpg",
       "uploaded": false,
       "direct_upload_success": false
+    },
+    {
+      "timestamp": "2026-12-04T08:21:21.594795+00:00",
+      "topic": "barbareek_sacrifice_part_01",
+      "video": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/barbareek_sacrifice_part_01/barbareek_sacrifice_part_01.mp4",
+      "cover": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/barbareek_sacrifice_part_01/cover.jpg",
+      "uploaded": false,
+      "direct_upload_success": false
     }
   ],
-  "total_posted": 5,
-  "last_run": "2026-11-23T18:34:33.311975+00:00"
+  "total_posted": 6,
+  "last_run": "2026-12-04T08:21:21.594810+00:00"
 }
