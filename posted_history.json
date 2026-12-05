@@ -6,7 +6,8 @@
     "ashwatthama_curse",
     "eklavya_thumb",
     "barbareek_sacrifice_part_01",
-    "barbareek_sacrifice_part_02"
+    "barbareek_sacrifice_part_02",
+    "reel_kumbhakarna_boon_curse"
   ],
   "history": [
     {
@@ -64,8 +65,16 @@
       "cover": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/barbareek_sacrifice_part_02/cover.jpg",
       "uploaded": false,
       "direct_upload_success": false
+    },
+    {
+      "timestamp": "2026-12-05T15:52:36.261750+00:00",
+      "topic": "reel_kumbhakarna_boon_curse",
+      "video": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/reel_kumbhakarna_boon_curse/reel_kumbhakarna_boon_curse.mp4",
+      "cover": "/home/runner/work/untold-mythology-automation/untold-mythology-automation/output/ready_to_upload/reel_kumbhakarna_boon_curse/cover.jpg",
+      "uploaded": false,
+      "direct_upload_success": false
     }
   ],
-  "total_posted": 7,
-  "last_run": "2026-12-04T21:33:46.814309+00:00"
+  "total_posted": 8,
+  "last_run": "2026-12-05T15:52:36.261791+00:00"
 }
